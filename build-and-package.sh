@@ -419,7 +419,7 @@ for name in list(tracked) + list(links):
         dirs_tracked.add('/'.join(parts[:i]))
 refs = set()
 proc = subprocess.Popen(['ninja', '-C', str(build), '-t', 'commands', 'third_party/blink/uefi:browser'],
-                        stdout=subprocess.PIPE, text=True)
+                        stdout=subprocess.PIPE, text=True, errors='replace')
 pattern = re.compile(r'\.\./\.\./([A-Za-z0-9_+./-]+)')
 for line in proc.stdout:
     refs.update(pattern.findall(line))
@@ -456,7 +456,7 @@ root = pathlib.Path(sys.argv[1])
 wanted = set(re.findall(r"fatal error: '([^']+)' file not found", pathlib.Path(sys.argv[2]).read_text(errors='replace')))
 if not wanted:
     raise SystemExit(1)
-files = subprocess.check_output(['git', '-C', str(root), 'ls-tree', '-r', '--name-only', 'HEAD'], text=True).split('\n')
+files = subprocess.check_output(['git', '-C', str(root), 'ls-tree', '-r', '--name-only', 'HEAD'], text=True, errors='replace').split('\n')
 dirs = set()
 for name in files:
     for header in wanted:
