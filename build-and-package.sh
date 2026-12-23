@@ -42,6 +42,8 @@ auto_jobs() {
 export JOBS=${JOBS:-$(auto_jobs)}
 # Show Python progress immediately in piped CI logs.
 export PYTHONUNBUFFERED=1
+# Japanese input (Mozc) is optional upstream and needs a separate Bazel build.
+export ENABLE_MOZC=${ENABLE_MOZC:-0}
 
 stage_preflight() {
   say "Preflight"
@@ -342,8 +344,70 @@ stage_hostdeps() {
   touch "$WORKSPACE/.hostdeps-done"
 }
 
+# GN only reports missing build files. Fetch every missing source file the
+# ninja graph refers to in one pass, before compiling.
+restore_sources() {
+  say "Restore missing source inputs"
+  python3 prepare-blink.py --firmware --resolve-inputs > "$LOGS/prepare-again.log" 2>&1 ||
+    { tail -40 "$LOGS/prepare-again.log"; die "prepare-blink.py failed"; }
+  python3 - "$CHROMIUM" <<'PY'
+import configparser, os, pathlib, subprocess, sys
+root = pathlib.Path(sys.argv[1])
+build = root / 'out/uefi-blink-native'
+def git(*args, cwd=root, **kw):
+    return subprocess.run(['git', '-C', str(cwd), *args], **kw)
+modules = configparser.ConfigParser()
+modules.read(root / '.gitmodules')
+urls = {modules[s]['path']: modules[s]['url'] for s in modules.sections()}
+links, tracked = {}, set()
+for entry in git('ls-tree', '-rz', 'HEAD', stdout=subprocess.PIPE, check=True).stdout.split(b'\0'):
+    if not entry:
+        continue
+    meta, name = entry.split(b'\t', 1)
+    name = name.decode()
+    if meta.startswith(b'160000'):
+        links[name] = meta.split()[2].decode()
+    else:
+        tracked.add(name)
+inputs = subprocess.run(['ninja', '-C', str(build), '-t', 'inputs', 'third_party/blink/uefi:browser'],
+                        stdout=subprocess.PIPE, text=True, check=True).stdout.split('\n')
+missing = [os.path.normpath(p[6:]) for p in inputs if p.startswith('../../') and not (build / p).exists()]
+deps, dirs, unknown = set(), set(), []
+for name in missing:
+    dep = next((d for d in links if name.startswith(d + '/')), None)
+    if dep:
+        deps.add(dep)
+    elif name in tracked:
+        parts = name.split('/')
+        if parts[0] == 'third_party' and len(parts) > 2 and parts[1] != 'blink':
+            dirs.add('/'.join(parts[:2]))
+        elif len(parts) > 1:
+            dirs.add('/'.join(parts[:-1]))
+    else:
+        unknown.append(name)
+print(f'missing={len(missing)} dependencies={len(deps)} directories={len(dirs)}', flush=True)
+if dirs:
+    git('sparse-checkout', 'add', '--skip-checks', *sorted(dirs), check=True)
+for dep in sorted(deps):
+    target = root / dep
+    if (target / '.git').exists() or dep not in urls:
+        print('Not restorable here: ' + dep)
+        continue
+    print('Fetching ' + dep, flush=True)
+    target.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, GIT_LFS_SKIP_SMUDGE='1')
+    for args in (['init', '-q'], ['remote', 'add', 'origin', urls[dep]],
+                 ['fetch', '-q', '--depth=1', 'origin', links[dep]], ['checkout', '-q', '--detach', 'FETCH_HEAD']):
+        git(*args, cwd=target, env=env, check=True)
+for name in unknown[:40]:
+    print('Still unknown: ' + name)
+PY
+  df -h "$CHROMIUM"
+}
+
 stage_build() {
   cd "$PROJECT"
+  restore_sources
   say "build-blink.sh with JOBS=$JOBS (hours; log: $LOGS/build-blink.log)"
   if ! JOBS="$JOBS" ./build-blink.sh 2>&1 | tee "$LOGS/build-blink.log"; then
     echo "---- last lines of the native library log ----"
