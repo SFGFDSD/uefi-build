@@ -433,6 +433,10 @@ for ref in {os.path.normpath(r) for r in refs}:
             deps.add(dep)
     elif ref in dirs_tracked and ref not in ('.', 'third_party', 'third_party/blink') and not (root / ref).exists():
         dirs.add(ref)
+# Headers included by root-relative path, invisible to the two scans above.
+for dep in ('third_party/googletest/src',):
+    if not (root / dep / '.git').exists():
+        deps.add(dep)
 print(f'referenced: dependencies={len(deps)} directories={len(dirs)}', flush=True)
 if dirs:
     git('sparse-checkout', 'add', '--skip-checks', *sorted(dirs), check=True)
@@ -472,7 +476,7 @@ PY
 stage_build() {
   cd "$PROJECT"
   restore_sources
-  sed -i "s/^command = \['ninja', '-C', str(build), '-j'/command = ['ninja', '-C', str(build), '-k0', '-j'/" build-blink-libraries.py
+  sed -i "s/^command = \['ninja', '-C', str(build), '-j'/command = ['ninja', '-C', str(build), '-k30', '-j'/" build-blink-libraries.py
   say "build-blink.sh with JOBS=$JOBS (hours; log: $LOGS/build-blink.log)"
   local attempt
   for attempt in 1 2 3 4; do

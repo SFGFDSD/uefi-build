@@ -52,8 +52,8 @@ jobs:
           if [ -e /dev/kvm ]; then sudo chmod 666 /dev/kvm; KVM="--device /dev/kvm"; fi
           # Progress report every 5 minutes: ninja counter and free disk.
           ( while sleep 300; do
-              sudo tail -n 1 "$DATA/ws/outputs/chromium-uefi/validation/blink-native-library-build.log" 2>/dev/null | cut -c1-200
-              df -h / | tail -1
+              LOG="$DATA/ws/outputs/chromium-uefi/validation/blink-native-library-build.log"
+              echo "PROGRESS $(date -u +%H:%M) $(sudo grep -aoE '^\[[0-9]+/[0-9]+\]' "$LOG" 2>/dev/null | tail -n 1) failed=$(sudo grep -ac '^FAILED' "$LOG" 2>/dev/null)"
             done ) &
           set +e
           timeout 285m docker run --name uefi $KVM \
