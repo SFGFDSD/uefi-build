@@ -1,6 +1,9 @@
 name: Build UEFI Browser
 
 on:
+  push:
+    branches: [main]
+    paths: [build-and-package.sh, .github/workflows/build-uefi-browser.yml]
   workflow_dispatch:
 
 jobs:
