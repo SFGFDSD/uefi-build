@@ -1,0 +1,68 @@
+name: Build UEFI Browser
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space and add swap
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /usr/local/.ghcup \
+            /opt/hostedtoolcache /usr/local/share/boost /usr/share/swift
+          sudo docker image prune -af
+          sudo fallocate -l 12G /uefi.swap
+          sudo chmod 600 /uefi.swap
+          sudo mkswap /uefi.swap
+          sudo swapon /uefi.swap
+          nproc; free -h; df -h /
+
+      - name: Build, boot-test and package
+        timeout-minutes: 320
+        run: |
+          DATA="$RUNNER_TEMP/uefi"
+          mkdir -p "$DATA"
+          KVM=""
+          if [ -e /dev/kvm ]; then sudo chmod 666 /dev/kvm; KVM="--device /dev/kvm"; fi
+          # Progress report every 5 minutes: ninja counter and free disk.
+          ( while sleep 300; do
+              sudo tail -n 1 "$DATA/ws/outputs/chromium-uefi/validation/blink-native-library-build.log" 2>/dev/null | cut -c1-200
+              df -h / | tail -1
+            done ) &
+          docker run --name uefi $KVM \
+            -v "$PWD":/kit:ro -v "$DATA":/data \
+            -e WORKSPACE=/data/ws -e OUTPUT=/data/out -e FORCE=1 \
+            debian:sid-20261005-slim bash /kit/build-and-package.sh
+
+      - name: Collect logs
+        if: always()
+        run: |
+          docker rm -f uefi || true
+          sudo chmod -R a+rX "$RUNNER_TEMP/uefi" || true
+          df -h /
+
+      - name: Upload bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: uefi-browser-win-bundle
+          path: |
+            ${{ runner.temp }}/uefi/out/*.zip
+            ${{ runner.temp }}/uefi/out/SHA256SUMS.txt
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            ${{ runner.temp }}/uefi/ws/logs/
+            ${{ runner.temp }}/uefi/ws/outputs/chromium-uefi/validation/*.log
+            ${{ runner.temp }}/uefi/ws/smoke/serial.log
+            ${{ runner.temp }}/uefi/ws/smoke/screen.png
