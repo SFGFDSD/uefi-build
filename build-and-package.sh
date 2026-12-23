@@ -434,20 +434,41 @@ for ref in {os.path.normpath(r) for r in refs}:
     elif ref in dirs_tracked and ref not in ('.', 'third_party', 'third_party/blink') and not (root / ref).exists():
         dirs.add(ref)
 # Headers included by root-relative path, invisible to the two scans above.
-for dep in ('third_party/googletest/src',):
+for dep in ('third_party/googletest/src', 'third_party/lss'):
     if not (root / dep / '.git').exists():
         deps.add(dep)
+# Also look for such includes next to the sources that will be compiled.
+extra = set()
+include = re.compile(rb'#include\s+["<](third_party/[^">]+)[">]')
+folders = {os.path.dirname(os.path.normpath(p[6:])) for p in inputs
+           if p.startswith('../../') and p.endswith(('.cc', '.cpp', '.c', '.h'))}
+for folder in folders:
+    if not (root / folder).is_dir():
+        continue
+    for entry in os.scandir(root / folder):
+        if entry.is_file() and entry.name.endswith(('.cc', '.cpp', '.c', '.h')):
+            for found in include.findall(pathlib.Path(entry.path).read_bytes()):
+                header = found.decode(errors='replace')
+                dep = next((d for d in links if header.startswith(d + '/')), None)
+                if dep in urls and not (root / dep / '.git').exists():
+                    extra.add(dep)
+extra -= deps
 print(f'referenced: dependencies={len(deps)} directories={len(dirs)}', flush=True)
 if dirs:
     git('sparse-checkout', 'add', '--skip-checks', *sorted(dirs), check=True)
-for dep in sorted(deps):
-    print('Fetching ' + dep, flush=True)
+for dep in sorted(deps | extra):
     target = root / dep
+    if (target / '.git').exists() or (target.exists() and any(target.iterdir())):
+        continue
+    print('Fetching ' + dep, flush=True)
     target.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, GIT_LFS_SKIP_SMUDGE='1')
     for args in (['init', '-q'], ['remote', 'add', 'origin', urls[dep]],
                  ['fetch', '-q', '--depth=1', 'origin', links[dep]], ['checkout', '-q', '--detach', 'FETCH_HEAD']):
-        git(*args, cwd=target, env=env, check=True)
+        # Guessed includes may sit behind disabled features: never fail on those.
+        if git(*args, cwd=target, env=env, check=dep in deps).returncode:
+            subprocess.run(['rm', '-rf', str(target)])
+            break
 PY
   df -h "$CHROMIUM"
 }
