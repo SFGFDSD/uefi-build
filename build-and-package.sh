@@ -144,6 +144,123 @@ stage_hostdeps() {
     xargs git -C "$CHROMIUM" sparse-checkout add --skip-checks
   # prepare-blink.py also writes generated headers into these directories.
   git -C "$CHROMIUM" sparse-checkout add --skip-checks skia/ext gpu/webgpu
+  # Fetch known inputs in one batch; discovering them one at a time takes hours.
+  say "Preload Chromium directories"
+  git -C "$CHROMIUM" sparse-checkout add --skip-checks \
+    base \
+    build \
+    cc \
+    chrome/common \
+    chromeos/components/libsegmentation \
+    components \
+    content \
+    crypto \
+    device \
+    extensions/buildflags \
+    gin \
+    gpu \
+    ipc \
+    media \
+    mojo \
+    net \
+    pdf \
+    printing \
+    remoting \
+    sandbox \
+    services \
+    skia \
+    sql \
+    storage \
+    testing \
+    third_party/boringssl \
+    third_party/brotli \
+    third_party/ced \
+    third_party/closure_compiler \
+    third_party/d3 \
+    third_party/dav1d \
+    third_party/devtools-frontend/src \
+    third_party/dragonbox \
+    third_party/emoji-segmenter \
+    third_party/fast_float \
+    third_party/fdlibm \
+    third_party/ffmpeg \
+    third_party/flac \
+    third_party/fp16 \
+    third_party/freetype \
+    third_party/harfbuzz \
+    third_party/highway \
+    third_party/iamf_tools \
+    third_party/icu \
+    third_party/inspector_protocol \
+    third_party/ipcz/src \
+    third_party/jinja2 \
+    third_party/jni_zero \
+    third_party/khronos \
+    third_party/leveldatabase \
+    third_party/libaom \
+    third_party/libdrm \
+    third_party/libgav1 \
+    third_party/libjpeg_turbo \
+    third_party/libprotobuf-mutator \
+    third_party/libsync \
+    third_party/liburlpattern \
+    third_party/libvpx \
+    third_party/libwebm \
+    third_party/libwebp \
+    third_party/libxml \
+    third_party/libxslt \
+    third_party/libyuv \
+    third_party/lit/v3_0 \
+    third_party/llvm-libc \
+    third_party/lottie \
+    third_party/markupsafe \
+    third_party/material_color_utilities \
+    third_party/modp_b64 \
+    third_party/nasm \
+    third_party/node \
+    third_party/one_euro_filter \
+    third_party/opus \
+    third_party/ots \
+    third_party/perfetto/gn \
+    third_party/ply \
+    third_party/polymer/v3_0 \
+    third_party/re2 \
+    third_party/rust \
+    third_party/rust-toolchain \
+    third_party/simdutf \
+    third_party/skia/gn \
+    third_party/snappy \
+    third_party/spirv-headers/src \
+    third_party/spirv-tools/src \
+    third_party/sqlite \
+    third_party/typescript \
+    third_party/vulkan-headers/src \
+    third_party/vulkan-loader/src \
+    third_party/vulkan_memory_allocator \
+    third_party/webrtc \
+    third_party/webrtc_overrides \
+    third_party/widevine/cdm \
+    third_party/woff2 \
+    third_party/wuffs \
+    third_party/zlib/google \
+    third_party/zstd \
+    tools/code_coverage/js_source_maps/create_js_source_maps \
+    tools/code_coverage/js_source_maps/merge_js_source_maps \
+    tools/generate_stubs \
+    tools/grit \
+    tools/gritsettings \
+    tools/ipc_fuzzer \
+    tools/json_schema_compiler \
+    tools/json_to_struct \
+    tools/metrics \
+    tools/polymer \
+    tools/typescript \
+    tools/v8_context_snapshot \
+    ui \
+    url \
+    v8
+  df -h "$CHROMIUM"
+  sed -i 's/^for attempt in range(100):$/for attempt in range(1000):/' prepare-blink.py
   # The resolver stops after 100 missing inputs; a clean checkout may need another pass.
   local pass
   for pass in 1 2 3; do
