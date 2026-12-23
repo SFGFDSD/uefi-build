@@ -1,0 +1,2 @@
+正在启动 UEFI Browser ... 串口日志写入 serial.log
+释放鼠标: Ctrl+Alt+G    退出浏览器: F12

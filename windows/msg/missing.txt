@@ -1,0 +1,3 @@
+
+[错误] 整合包文件不完整。请把 zip 完整解压后再运行 (不要在压缩包里直接双击)。
+需要: profile-disk.img, OVMF_CODE_4M.fd, OVMF_VARS_4M.template.fd, cacerts.esl

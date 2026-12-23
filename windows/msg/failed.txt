@@ -1,0 +1,5 @@
+
+[错误] QEMU 异常退出。请查看上面的报错和 serial.log。
+  WHPX 相关报错: 开启"Windows 虚拟机监控程序平台"并重启，或改用 start-tcg.bat
+  声音设备报错:  在命令行执行  start-tcg.bat noaudio
+  更多排错见 README-Windows.md
