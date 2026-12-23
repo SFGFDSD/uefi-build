@@ -40,6 +40,8 @@ auto_jobs() {
   (( by_mem < cpus )) && echo "$by_mem" || echo "$cpus"
 }
 export JOBS=${JOBS:-$(auto_jobs)}
+# Show Python progress immediately in piped CI logs.
+export PYTHONUNBUFFERED=1
 
 stage_preflight() {
   say "Preflight"
@@ -131,7 +133,24 @@ fetch() {
 stage_hostdeps() {
   cd "$PROJECT"
   say "Resolve Chromium sources (sparse checkout + pinned git dependencies)"
-  python3 prepare-blink.py --firmware --resolve-inputs 2>&1 | tee "$LOGS/prepare-blink.log"
+  # prepare-blink.py reads chrome/VERSION, which its sparse checkout omits.
+  ./fetch-blink.sh
+  mkdir -p "$CHROMIUM/chrome"
+  git -C "$CHROMIUM" show HEAD:chrome/VERSION > "$CHROMIUM/chrome/VERSION"
+  # The patches also touch directories outside the initial sparse checkout.
+  cat patches/blink-build.patch patches/blink-devtools.patch patches/blink-opus-service.patch \
+      patches/mozc-protobuf-build.patch patches/mozc-abseil-build.patch patches/mozc-entropy.patch |
+    awk '/^--- a\//{sub("^a/","",$2); print $2}' | xargs -n1 dirname | grep -vx '\.' | sort -u |
+    xargs git -C "$CHROMIUM" sparse-checkout add --skip-checks
+  # prepare-blink.py also writes generated headers into these directories.
+  git -C "$CHROMIUM" sparse-checkout add --skip-checks skia/ext gpu/webgpu
+  # The resolver stops after 100 missing inputs; a clean checkout may need another pass.
+  local pass
+  for pass in 1 2 3; do
+    python3 prepare-blink.py --firmware --resolve-inputs 2>&1 | tee "$LOGS/prepare-blink.log" && break
+    grep -q 'Dependency preparation limit reached' "$LOGS/prepare-blink.log" && (( pass < 3 )) ||
+      die "prepare-blink.py failed; see $LOGS/prepare-blink.log"
+  done
 
   # Node, node_modules and esbuild are GCS/CIPD dependencies. The repository's
   # resolver handles git submodules only, so fetch them here.
