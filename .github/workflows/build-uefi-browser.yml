@@ -25,8 +25,16 @@ jobs:
           sudo swapon /uefi.swap
           nproc; free -h; df -h /
 
+      # Resume from the previous run: prepared sources and ninja objects.
+      - name: Restore build progress
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/uefi/ws
+          key: ws-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ws-
+
       - name: Build, boot-test and package
-        timeout-minutes: 320
+        timeout-minutes: 290
         run: |
           DATA="$RUNNER_TEMP/uefi"
           mkdir -p "$DATA"
@@ -43,11 +51,16 @@ jobs:
             debian:sid-20261005-slim bash /kit/build-and-package.sh
 
       - name: Collect logs
+        id: collect
         if: always()
         run: |
           docker rm -f uefi || true
           sudo chmod -R a+rX "$RUNNER_TEMP/uefi" || true
           df -h /
+          if [ -f "$RUNNER_TEMP/uefi/ws/.hostdeps-done" ]; then
+            echo "save=1" >> "$GITHUB_OUTPUT"
+            sudo du -sh "$RUNNER_TEMP/uefi/ws"
+          fi
 
       - name: Upload bundle
         uses: actions/upload-artifact@v4
@@ -69,3 +82,10 @@ jobs:
             ${{ runner.temp }}/uefi/ws/outputs/chromium-uefi/validation/*.log
             ${{ runner.temp }}/uefi/ws/smoke/serial.log
             ${{ runner.temp }}/uefi/ws/smoke/screen.png
+
+      - name: Save build progress
+        if: always() && steps.collect.outputs.save == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/uefi/ws
+          key: ws-${{ github.run_id }}-${{ github.run_attempt }}

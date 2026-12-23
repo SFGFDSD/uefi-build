@@ -79,7 +79,15 @@ EOF
     build-essential gcc g++ make nasm uuid-dev pkg-config gperf bison flex \
     clang-23 lld-23 llvm-23 libclang-rt-23-dev ninja-build linux-libc-dev \
     libglib2.0-dev libnss3-dev libdrm-dev libexpat1-dev zlib1g-dev \
-    qemu-system-x86 ovmf
+    qemu-system-x86 ovmf \
+    libpango1.0-dev libcairo2-dev libfontconfig-dev libfreetype-dev libharfbuzz-dev libxkbcommon-dev \
+    libdbus-1-dev libgbm-dev libudev-dev libasound2-dev libpulse-dev libcups2-dev libpci-dev \
+    libatk1.0-dev libatk-bridge2.0-dev libatspi2.0-dev libgtk-3-dev libx11-dev libx11-xcb-dev \
+    libxcb1-dev libxcomposite-dev libxdamage-dev libxext-dev libxfixes-dev libxi-dev libxrandr-dev \
+    libxrender-dev libxtst-dev libxshmfence-dev libva-dev libjpeg-dev libpng-dev libwebp-dev \
+    libxml2-dev libxslt1-dev libffi-dev libelf-dev libssl-dev libkrb5-dev libevdev-dev libwayland-dev
+  # A restored workspace is owned by the runner user, not by root in this container.
+  git config --global --add safe.directory '*'
   # The scripts call unversioned names, and GN uses clang_base_path=/usr.
   local tool
   for tool in clang clang++ ld.lld lld-link llvm-ar llvm-ranlib llvm-nm \
@@ -158,6 +166,7 @@ stage_hostdeps() {
     device \
     extensions/buildflags \
     gin \
+    google_apis \
     gpu \
     ipc \
     media \
@@ -175,18 +184,29 @@ stage_hostdeps() {
     third_party/boringssl \
     third_party/brotli \
     third_party/ced \
+    third_party/cld_3/src/src \
     third_party/closure_compiler \
+    third_party/cpuinfo \
+    third_party/crabbyavif \
+    third_party/crc32c \
     third_party/d3 \
     third_party/dav1d \
     third_party/devtools-frontend/src \
     third_party/dragonbox \
+    third_party/eigen3 \
     third_party/emoji-segmenter \
+    third_party/farmhash \
     third_party/fast_float \
     third_party/fdlibm \
+    third_party/federated_compute \
     third_party/ffmpeg \
+    third_party/fft2d \
     third_party/flac \
+    third_party/flatbuffers \
     third_party/fp16 \
     third_party/freetype \
+    third_party/fxdiv \
+    third_party/gemmlowp \
     third_party/harfbuzz \
     third_party/highway \
     third_party/iamf_tools \
@@ -201,7 +221,9 @@ stage_hostdeps() {
     third_party/libdrm \
     third_party/libgav1 \
     third_party/libjpeg_turbo \
+    third_party/libphonenumber \
     third_party/libprotobuf-mutator \
+    third_party/libsrtp \
     third_party/libsync \
     third_party/liburlpattern \
     third_party/libvpx \
@@ -210,30 +232,51 @@ stage_hostdeps() {
     third_party/libxml \
     third_party/libxslt \
     third_party/libyuv \
+    third_party/libzip \
     third_party/lit/v3_0 \
+    third_party/litert \
     third_party/llvm-libc \
     third_party/lottie \
     third_party/markupsafe \
     third_party/material_color_utilities \
+    third_party/mediapipe \
+    third_party/metrics_proto \
+    third_party/ml_dtypes \
     third_party/modp_b64 \
     third_party/nasm \
+    third_party/neon_2_sse \
     third_party/node \
+    third_party/oak \
     third_party/one_euro_filter \
     third_party/opus \
     third_party/ots \
+    third_party/pdfium \
     third_party/perfetto/gn \
+    third_party/pffft \
     third_party/ply \
     third_party/polymer/v3_0 \
+    third_party/protobuf-javascript \
+    third_party/pthreadpool \
+    third_party/rapidhash \
     third_party/re2 \
+    third_party/rnnoise \
     third_party/rust \
     third_party/rust-toolchain \
+    third_party/ruy \
+    third_party/search_engines_data \
+    third_party/sframe \
     third_party/simdutf \
     third_party/skia/gn \
+    third_party/smhasher \
     third_party/snappy \
     third_party/spirv-headers/src \
     third_party/spirv-tools/src \
     third_party/sqlite \
+    third_party/tensorflow-text \
+    third_party/tflite \
+    third_party/tflite_support \
     third_party/typescript \
+    third_party/utf \
     third_party/vulkan-headers/src \
     third_party/vulkan-loader/src \
     third_party/vulkan_memory_allocator \
@@ -242,6 +285,7 @@ stage_hostdeps() {
     third_party/widevine/cdm \
     third_party/woff2 \
     third_party/wuffs \
+    third_party/xnnpack \
     third_party/zlib/google \
     third_party/zstd \
     tools/code_coverage/js_source_maps/create_js_source_maps \
@@ -295,6 +339,7 @@ stage_hostdeps() {
   fi
   mkdir -p "$CHROMIUM/third_party/gperf/cipd/bin"
   ln -sfn "$(command -v gperf)" "$CHROMIUM/third_party/gperf/cipd/bin/gperf"
+  touch "$WORKSPACE/.hostdeps-done"
 }
 
 stage_build() {
@@ -327,5 +372,11 @@ stage_package() {
     --smoke "$WORKSPACE/smoke"
 }
 
-for stage in $STAGES; do "stage_$stage"; done
+for stage in $STAGES; do
+  # A restored CI cache already holds the prepared sources; go straight to the build.
+  if [[ $stage == prebuild || $stage == hostdeps ]] && [[ -f $WORKSPACE/.hostdeps-done ]]; then
+    say "Skip $stage (restored workspace)"; continue
+  fi
+  "stage_$stage"
+done
 say "Done"
