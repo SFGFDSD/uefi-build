@@ -5,6 +5,15 @@ on:
     branches: [main]
     paths: [build-and-package.sh, .github/workflows/build-uefi-browser.yml]
   workflow_dispatch:
+    inputs:
+      chain:
+        description: Number of automatic resumes so far
+        default: "0"
+
+# Needed so a timed-out build can start its own continuation.
+permissions:
+  contents: read
+  actions: write
 
 jobs:
   build:
@@ -34,7 +43,8 @@ jobs:
           restore-keys: ws-
 
       - name: Build, boot-test and package
-        timeout-minutes: 290
+        id: build
+        timeout-minutes: 295
         run: |
           DATA="$RUNNER_TEMP/uefi"
           mkdir -p "$DATA"
@@ -45,10 +55,15 @@ jobs:
               sudo tail -n 1 "$DATA/ws/outputs/chromium-uefi/validation/blink-native-library-build.log" 2>/dev/null | cut -c1-200
               df -h / | tail -1
             done ) &
-          docker run --name uefi $KVM \
+          set +e
+          timeout 285m docker run --name uefi $KVM \
             -v "$PWD":/kit:ro -v "$DATA":/data \
             -e WORKSPACE=/data/ws -e OUTPUT=/data/out -e FORCE=1 \
             debian:sid-20261005-slim bash /kit/build-and-package.sh
+          rc=$?
+          # 124 = out of time: progress is saved below and the build continues.
+          if [ $rc -eq 124 ]; then echo "timedout=1" >> "$GITHUB_OUTPUT"; fi
+          exit $rc
 
       - name: Collect logs
         id: collect
@@ -89,3 +104,10 @@ jobs:
         with:
           path: ${{ runner.temp }}/uefi/ws
           key: ws-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Continue in a new run
+        if: always() && steps.build.outputs.timedout == '1' && fromJSON(inputs.chain || '0') < 6
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ inputs.chain || '0' }}
+        run: gh workflow run build-uefi-browser.yml --ref "$GITHUB_REF_NAME" -f chain=$((CHAIN + 1))

@@ -408,19 +408,82 @@ for dep in sorted(deps):
         git(*args, cwd=target, env=env, check=True)
 for name in unknown[:40]:
     print('Still unknown: ' + name)
+
+# Header-only dependencies are never ninja inputs: collect every source path the
+# compile commands mention (include directories) and restore those as well.
+import re
+dirs_tracked = set()
+for name in list(tracked) + list(links):
+    parts = name.split('/')
+    for i in range(1, len(parts)):
+        dirs_tracked.add('/'.join(parts[:i]))
+refs = set()
+proc = subprocess.Popen(['ninja', '-C', str(build), '-t', 'commands', 'third_party/blink/uefi:browser'],
+                        stdout=subprocess.PIPE, text=True)
+pattern = re.compile(r'\.\./\.\./([A-Za-z0-9_+./-]+)')
+for line in proc.stdout:
+    refs.update(pattern.findall(line))
+proc.wait()
+deps, dirs = set(), set()
+for ref in {os.path.normpath(r) for r in refs}:
+    dep = next((d for d in links if ref == d or ref.startswith(d + '/')), None)
+    if dep:
+        target = root / dep
+        if dep in urls and not (target / '.git').exists() and not (target.exists() and any(target.iterdir())):
+            deps.add(dep)
+    elif ref in dirs_tracked and ref not in ('.', 'third_party', 'third_party/blink') and not (root / ref).exists():
+        dirs.add(ref)
+print(f'referenced: dependencies={len(deps)} directories={len(dirs)}', flush=True)
+if dirs:
+    git('sparse-checkout', 'add', '--skip-checks', *sorted(dirs), check=True)
+for dep in sorted(deps):
+    print('Fetching ' + dep, flush=True)
+    target = root / dep
+    target.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ, GIT_LFS_SKIP_SMUDGE='1')
+    for args in (['init', '-q'], ['remote', 'add', 'origin', urls[dep]],
+                 ['fetch', '-q', '--depth=1', 'origin', links[dep]], ['checkout', '-q', '--detach', 'FETCH_HEAD']):
+        git(*args, cwd=target, env=env, check=True)
 PY
   df -h "$CHROMIUM"
+}
+
+# For "'x/y.h' file not found": check out tracked Chromium directories that hold it.
+heal_headers() {
+  python3 - "$CHROMIUM" validation/blink-native-library-build.log <<'PY'
+import pathlib, re, subprocess, sys
+root = pathlib.Path(sys.argv[1])
+wanted = set(re.findall(r"fatal error: '([^']+)' file not found", pathlib.Path(sys.argv[2]).read_text(errors='replace')))
+if not wanted:
+    raise SystemExit(1)
+files = subprocess.check_output(['git', '-C', str(root), 'ls-tree', '-r', '--name-only', 'HEAD'], text=True).split('\n')
+dirs = set()
+for name in files:
+    for header in wanted:
+        if (name == header or name.endswith('/' + header)) and not (root / name).exists() and '/' in name:
+            dirs.add(name.rsplit('/', 1)[0])
+if not dirs or len(dirs) > 60:
+    raise SystemExit(1)
+print('Restoring header directories:', *sorted(dirs))
+subprocess.run(['git', '-C', str(root), 'sparse-checkout', 'add', '--skip-checks', *sorted(dirs)], check=True)
+PY
 }
 
 stage_build() {
   cd "$PROJECT"
   restore_sources
+  sed -i "s/^command = \['ninja', '-C', str(build), '-j'/command = ['ninja', '-C', str(build), '-k0', '-j'/" build-blink-libraries.py
   say "build-blink.sh with JOBS=$JOBS (hours; log: $LOGS/build-blink.log)"
-  if ! JOBS="$JOBS" ./build-blink.sh 2>&1 | tee "$LOGS/build-blink.log"; then
+  local attempt
+  for attempt in 1 2 3 4; do
+    JOBS="$JOBS" ./build-blink.sh 2>&1 | tee "$LOGS/build-blink.log" && break
+    (( attempt < 4 )) && heal_headers && continue
+    echo "---- compile errors ----"
+    grep -E '^FAILED|error:' validation/blink-native-library-build.log | cut -c1-300 | head -80 || true
     echo "---- last lines of the native library log ----"
-    tail -60 validation/blink-native-library-build.log 2>/dev/null || true
-    die "Build failed. Fix the cause and rerun with STAGES='build smoke package' (ninja resumes)."
-  fi
+    tail -30 validation/blink-native-library-build.log | cut -c1-300 || true
+    die "Build failed."
+  done
   sha256sum build/blink/esp/EFI/BOOT/BOOTX64.EFI
 }
 
