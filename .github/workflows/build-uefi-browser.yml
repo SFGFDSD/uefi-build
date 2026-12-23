@@ -97,6 +97,7 @@ jobs:
             ${{ runner.temp }}/uefi/ws/outputs/chromium-uefi/validation/*.log
             ${{ runner.temp }}/uefi/ws/smoke/serial.log
             ${{ runner.temp }}/uefi/ws/smoke/screen.png
+            ${{ runner.temp }}/uefi/ws/outputs/chromium-uefi/build/blink/esp/EFI/BOOT/BOOTX64.EFI
 
       - name: Save build progress
         if: always() && steps.collect.outputs.save == '1'

@@ -1,0 +1,24 @@
+name: Retry failed build
+
+on:
+  workflow_run:
+    workflows: [Build UEFI Browser]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    # Each run keeps its ninja progress, so retrying continues where it stopped.
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_number < 18
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sleep 60
+          busy=$(gh run list --workflow build-uefi-browser.yml --limit 5 --json status \
+                 --jq '[.[] | select(.status != "completed")] | length')
+          [ "$busy" = 0 ] && gh workflow run build-uefi-browser.yml --ref main || echo "A build is already running."
