@@ -79,7 +79,7 @@ EOF
   DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     ca-certificates curl git python3 xz-utils bzip2 zip unzip rsync patch file \
     build-essential gcc g++ make nasm uuid-dev pkg-config gperf bison flex \
-    clang-23 lld-23 llvm-23 libclang-rt-23-dev ninja-build linux-libc-dev \
+    clang-23 clang-format-23 lld-23 llvm-23 libclang-rt-23-dev ninja-build linux-libc-dev \
     libglib2.0-dev libnss3-dev libdrm-dev libexpat1-dev zlib1g-dev \
     qemu-system-x86 ovmf \
     libpango1.0-dev libcairo2-dev libfontconfig-dev libfreetype-dev libharfbuzz-dev libxkbcommon-dev \
@@ -348,6 +348,13 @@ stage_hostdeps() {
 # ninja graph refers to in one pass, before compiling.
 restore_sources() {
   say "Restore missing source inputs"
+  # Prebuilt tools that DEPS ships through CIPD or GCS instead of git.
+  local ts="$CHROMIUM/third_party/typescript/linux-amd64/src"
+  mkdir -p "$WORK/hostdeps" "$ts" "$CHROMIUM/buildtools/linux64-format"
+  fetch 'https://chrome-infra-packages.appspot.com/dl/chromium/third_party/typescript/linux-amd64/+/version:2@7.0.2' \
+    848c8198d586273d0cd6f21c66d52510c27bdecd03954d9acc5a0c95894a0a71 "$WORK/hostdeps/typescript.zip"
+  [[ -x $ts/lib/tsc ]] || { unzip -qo "$WORK/hostdeps/typescript.zip" -d "$ts"; chmod +x "$ts/lib/tsc"; }
+  ln -sfn /usr/lib/llvm-23/bin/clang-format "$CHROMIUM/buildtools/linux64-format/clang-format"
   python3 prepare-blink.py --firmware --resolve-inputs > "$LOGS/prepare-again.log" 2>&1 ||
     { tail -40 "$LOGS/prepare-again.log"; die "prepare-blink.py failed"; }
   python3 - "$CHROMIUM" <<'PY'
