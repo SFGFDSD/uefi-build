@@ -1,0 +1,63 @@
+audio bili: new_seconds=0.0 audible_seconds=0.0 peak=0
+qemu_exit=None
+--- serial tail ---
+BROKER: unsupported interface blink.mojom.DevicePostureProvider
+COMPOSITOR: eligibility=0 reason=none
+PERF: scroll_wire_picture width=1280 height=720 load_us=10 raster_us=3623 compress_us=7057 tiles=9
+PERF: scroll_wire_us=15152 slices=4 maximum_slice_us=6592 bytes=17180
+COMPOSITOR: wire encoded bytes=17180 pictures=1
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=1 transforms=3 acknowledgement=0 wire=17180 cpl3=1
+UI: address navigation started
+SETTINGS: apply internal=0 font=16 javascript=1 images=1
+NETWORK_SERVICE: completed status=0 bytes=3400
+BLINK: navigation HTTP status=412 bytes=3400
+HISTORY: index=1 count=2 back=1 forward=0 url=https://www.bilibili.com/video/BV1GJ411x7h7/
+PROCESS BROKER: unsupported interface ukm.mojom.UkmRecorderFactory
+BROKER: unsupported interface blink.mojom.AnchorElementInteractionHost
+BROKER: unsupported interface blink.mojom.ContentSecurityNotifier
+PERF: scroll_wire_picture width=1280 height=720 load_us=11 raster_us=2301 compress_us=8054 tiles=9
+PERF: scroll_wire_us=14908 slices=4 maximum_slice_us=6517 bytes=17180
+PERF: frame_latency_us=51001 raster_total_us=680 raster_slices=3
+COMPOSITOR: wire encoded bytes=17180 pictures=1
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=1 transforms=3 acknowledgement=0 wire=17180 cpl3=1
+NETWORK_SERVICE: completed status=0 bytes=1680
+BLINK: resource 200 type=application/javascript bytes=1680
+NETWORK_SERVICE: completed status=0 bytes=9018
+BLINK: resource 200 type=application/javascript bytes=9018
+NETWORK_SERVICE: completed status=0 bytes=29752
+BLINK: resource 200 type=application/javascript bytes=29752
+NETWORK_SERVICE: completed status=0 bytes=94840
+BLINK: resource 200 type=application/x-javascript bytes=94840
+PERF: renderer_task_gap_us=54003
+BROKER: unsupported interface blink.mojom.CodeCacheHost
+PERF: renderer_task_gap_us=277704
+NETWORK_SERVICE: completed status=0 bytes=6449
+PERF: scroll_picture index=0 record_us=27 serialize_us=791764 image_us=0 font_us=791660 bytes=1129
+PERF: scroll_encode_us=794430 slices=1 maximum_slice_us=794430 ready=1
+PERF: renderer_task_gap_us=795684
+BLINK: resource 200 type=image/png bytes=6449
+BLINK: main document load finished
+BLINK: main frame stopped loading
+PERF: renderer_task_gap_us=12961380
+BROKER: unsupported interface blink.mojom.ReportingServiceProxy
+PERF: scroll_wire_picture width=1280 height=720 load_us=30 raster_us=5937 compress_us=10971 tiles=9
+PERF: scroll_wire_us=20634 slices=5 maximum_slice_us=6734 bytes=31211
+PERF: frame_latency_us=14116714 raster_total_us=694 raster_slices=3
+COMPOSITOR: wire encoded bytes=31211 pictures=1
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=1 transforms=3 acknowledgement=0 wire=31211 cpl3=1
+PERF: scroll_wire_picture width=1280 height=720 load_us=53 raster_us=6461 compress_us=9087 tiles=9
+PERF: scroll_wire_us=20402 slices=5 maximum_slice_us=5567 bytes=53452
+COMPOSITOR: wire encoded bytes=53452 pictures=1
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=1 transforms=3 acknowledgement=0 wire=53452 cpl3=1
+NETWORK_SERVICE: completed status=0 bytes=76
+BLINK: resource 200 type=application/json; charset=utf-8 bytes=76
+PERF: scroll_wire_picture width=1280 height=720 load_us=18 raster_us=5387 compress_us=8001 tiles=9
+PERF: scroll_wire_us=16975 slices=4 maximum_slice_us=5349 bytes=55185
+COMPOSITOR: wire encoded bytes=55185 pictures=1
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=1 transforms=3 acknowledgement=0 wire=55185 cpl3=1
+PERF: renderer_task_gap_us=63549
