@@ -1,0 +1,63 @@
+audio av1: new_seconds=0.0 audible_seconds=0.0 peak=0
+qemu_exit=None
+--- serial tail ---
+PERF: scroll_wire_picture width=865 height=487 load_us=24 raster_us=4856 compress_us=5824 tiles=6
+PERF: scroll_wire_picture width=1233 height=674 load_us=10 raster_us=1378 compress_us=9181 tiles=9
+PERF: scroll_wire_picture width=15 height=15 load_us=11 raster_us=7 compress_us=PERF: input_poll_gap_us=58035
+56202 tiles=1
+PERF: renderer_task_gap_us=61047
+PERF: scroll_wire_us=342578 slices=61 maximum_slice_us=60932 bytes=1196740
+PERF: frame_latency_us=462045 raster_total_us=21700 raster_slices=3
+COMPOSITOR: wire encoded bytes=1196740 pictures=172
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=172 transforms=159 acknowledgement=0 wire=1196740 cpl3=1
+PERF: scroll_capture_us=18905 scroll_reflow_us=79 shared_paint_us=7708
+PERF: record_us=63442 lifecycle_us=35329 picture_us=28113 paint_us=7708 scroll_us=20405
+PERF: renderer_task_gap_us=66150
+PERF: scroll_encode_us=36510 slices=9 maximum_slice_us=5120 ready=1
+PERF: scroll_wire_picture width=1265 height=1380 load_us=14 raster_us=5171 compress_us=19627 tiles=18
+PERF: scroll_wire_picture width=1233 height=1244 load_us=5 raster_us=4915 compress_us=15587 tiles=18
+PERF: scroll_wire_picture width=865 height=1126 load_us=7 raster_us=6764 compress_us=7795 tiles=10
+PERF: scroll_wire_picture width=865 height=487 load_us=13 raster_us=6799 compress_us=20141 tiles=6
+PERF: scroll_wire_picture width=865 height=487 load_us=26 raster_us=6274 compress_us=3728 tiles=6
+PERF: scroll_wire_picture width=1233 height=674 load_us=12 raster_us=2531 compress_us=9078 tiles=9
+PERF: scroll_wire_us=302799 slices=64 maximum_slice_us=8321 bytes=1196740
+PERF: frame_latency_us=434172 raster_total_us=17402 raster_slices=3
+COMPOSITOR: wire encoded bytes=1196740 pictures=172
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=172 transforms=159 acknowledgement=0 wire=1196740 cpl3=1
+PERF: scroll_capture_us=17383 scroll_reflow_us=61 shared_paint_us=9497
+PERF: record_us=60838 lifecycle_us=31668 picture_us=29170 paint_us=9497 scroll_us=19673
+PERF: renderer_task_gap_us=63478
+PERF: scroll_encode_us=35173 slices=9 maximum_slice_us=4105 ready=1
+PERF: scroll_wire_picture width=1265 height=1380 load_us=13 raster_us=6021 compress_us=17442 tiles=18
+PERF: scroll_wire_picture width=1233 height=1244 load_us=5 raster_us=4738 compress_us=16902 tiles=18
+PERF: scroll_wire_picture width=865 height=1126 load_us=6 raster_us=3736 compress_us=10074 tiles=10
+PERF: scroll_wire_picture width=865 height=487 load_us=14 raster_us=6907 compress_us=19005 tiles=6
+PERF: scroll_wire_picture width=1233 height=674 load_us=11 raster_us=1449 compress_us=9205 tiles=9
+PERF: scroll_wire_us=286291 slices=61 maximum_slice_us=8277 bytes=1196740
+PERF: frame_latency_us=410301 raster_total_us=14187 raster_slices=3
+COMPOSITOR: wire encoded bytes=1196740 pictures=172
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=172 transforms=159 acknowledgement=0 wire=1196740 cpl3=1
+PERF: record_us=52849 lifecycle_us=28645 picture_us=24204 paint_us=7828 scroll_us=16376
+PERF: renderer_task_gap_us=55367
+PERF: scroll_encode_us=32789 slices=9 maximum_slice_us=4107 ready=1
+PERF: scroll_wire_picture width=1265 height=1380 load_us=13 raster_us=4566 compress_us=14557 tiles=18
+PERF: scroll_wire_picture width=1233 height=1244 load_us=5 raster_us=2475 compress_us=16443 tiles=18
+PERF: scroll_wire_picture width=865 height=1126 load_us=5 raster_us=4544 compress_us=8192 tiles=10
+PERF: scroll_wire_picture width=865 height=487 load_us=12 raster_us=7519 compress_us=18819 tiles=6
+PERF: scroll_wire_picture width=1233 height=674 load_us=11 raster_us=1401 compress_us=9279 tiles=9
+PERF: scroll_wire_us=276334 slices=60 maximum_slice_us=8272 bytes=1196740
+PERF: frame_latency_us=389446 raster_total_us=14132 raster_slices=3
+COMPOSITOR: wire encoded bytes=1196740 pictures=172
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=172 transforms=159 acknowledgement=0 wire=1196740 cpl3=1
+PERF: scroll_capture_us=16374 scroll_reflow_us=52 shared_paint_us=9656
+PERF: record_us=55775 lifecycle_us=28544 picture_us=27231 paint_us=9656 scroll_us=17575
+PERF: renderer_task_gap_us=58285
+PERF: scroll_encode_us=32282 slices=9 maximum_slice_us=4040 ready=1
+PERF: scroll_wire_picture width=1265 height=1380 load_us=13 raster_us=2953 compress_us=14237 tiles=18
+PERF: scroll_wire_picture width=1233 height=1244 load_us=3 raster_us=4541 compress_us=13603 tiles=18
+PERF: scroll_wire_picture width=865 height=1126 load_us=6 raster_us=4606 compress_us=7218 tiles=10
+PERF: scroll_wire_picture width=865 height=487 load_us=12 raster_us=6214 compress_us=19841 tiles=6
