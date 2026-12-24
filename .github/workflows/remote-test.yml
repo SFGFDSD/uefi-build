@@ -1,0 +1,28 @@
+name: Remote browser test
+
+on:
+  push:
+    branches: [main]
+    paths: [remote/remote.py, .github/workflows/remote-test.yml]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  drive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends qemu-system-x86
+          sudo chmod 666 /dev/kvm
+      - run: |
+          gh run download 51524377221 -n uefi-browser-win-bundle -D dl
+          unzip -q dl/uefi-browser-win-bundle.zip
+          mv uefi-browser-win-bundle bundle
+      - run: python3 remote/remote.py
