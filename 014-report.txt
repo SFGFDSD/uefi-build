@@ -1,0 +1,62 @@
+qemu_exit=None
+--- serial tail ---
+PERF: scroll_wire_us=113685 slices=25 maximum_slice_us=6411 bytes=143953
+PERF: frame_latency_us=143625 raster_total_us=3225 raster_slices=3
+COMPOSITOR: wire encoded bytes=143953 pictures=21
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=21 transforms=6 acknowledgement=0 wire=143953 cpl3=1
+PERF: scroll_encode_us=4460 slices=2 maximum_slice_us=4091 ready=1
+PERF: scroll_wire_picture width=1265 height=1060 load_us=20 raster_us=5963 compress_us=15973 tiles=15
+PERF: scroll_wire_picture width=943 height=948 load_us=52 raster_us=5372 compress_us=11553 tiles=12
+PERF: scroll_wire_us=122649 slices=26 maximum_slice_us=7710 bytes=143953
+PERF: frame_latency_us=155545 raster_total_us=3284 raster_slices=3
+COMPOSITOR: wire encoded bytes=143953 pictures=21
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=21 transforms=6 acknowledgement=0 wire=143953 cpl3=1
+PERF: scroll_capture_us=19643 scroll_reflow_us=24 shared_paint_us=15852
+PERF: scroll_encode_us=4436 slices=2 maximum_slice_us=4067 ready=1
+PERF: scroll_wire_picture width=1265 height=1060 load_us=21 raster_us=4104 compress_us=16741 tiles=15
+PERF: scroll_wire_picture width=943 height=214 load_us=30 raster_us=4824 compress_us=5551 tiles=6
+PERF: scroll_wire_picture width=943 height=948 load_us=30 raster_us=3344 compress_us=12927 tiles=12
+PERF: scroll_wire_us=125912 slices=26 maximum_slice_us=8220 bytes=143953
+PERF: frame_latency_us=176688 raster_total_us=3304 raster_slices=3
+COMPOSITOR: wire encoded bytes=143953 pictures=21
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=21 transforms=6 acknowledgement=0 wire=143953 cpl3=1
+PERF: scroll_encode_us=5267 slices=2 maximum_slice_us=4017 ready=1
+PERF: scroll_wire_picture width=1265 height=1060 load_us=20 raster_us=8676 compress_us=13099 tiles=15
+BLINK: focus tag=A
+PERF: scroll_wire_picture width=943 height=948 load_us=28 raster_us=5338 compress_us=11919 tiles=12
+SETTINGS: save status=0 theme=0 font=16 javascript=1 images=1 startup=0
+SETTINGS: apply internal=1 font=16 javascript=1 images=1
+HISTORY: index=3 count=4 back=1 forward=0 url=about:settings
+PROCESS BROKER: unsupported interface ukm.mojom.UkmRecorderFactory
+BROKER: unsupported interface blink.mojom.AnchorElementInteractionHost
+BROKER: unsupported interface blink.mojom.CodeCacheHost
+BLINK: main document load finished
+BLINK: main frame stopped loading
+PERF: scroll_wire_picture width=1265 height=1060 load_us=20 raster_us=5824 compress_us=14499 tiles=15
+PERF: scroll_wire_picture width=943 height=948 load_us=27 raster_us=2161 compress_us=12250 tiles=12
+PERF: scroll_wire_us=105218 slices=24 maximum_slice_us=6771 bytes=143942
+PERF: frame_latency_us=150657 raster_total_us=3226 raster_slices=3
+COMPOSITOR: wire encoded bytes=143942 pictures=21
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=21 transforms=6 acknowledgement=0 wire=143942 cpl3=1
+PERF: scroll_capture_us=14688 scroll_reflow_us=15 shared_paint_us=15956
+PERF: scroll_encode_us=5152 slices=2 maximum_slice_us=4125 ready=1
+PERF: scroll_wire_picture width=1265 height=1060 load_us=22 raster_us=2798 compress_us=14085 tiles=15
+PERF: scroll_wire_picture width=943 height=948 load_us=28 raster_us=3213 compress_us=10627 tiles=12
+PERF: scroll_wire_us=105629 slices=24 maximum_slice_us=6602 bytes=143942
+PERF: frame_latency_us=151626 raster_total_us=3172 raster_slices=3
+COMPOSITOR: wire encoded bytes=143942 pictures=21
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=21 transforms=6 acknowledgement=0 wire=143942 cpl3=1
+PERF: scroll_capture_us=14687 scroll_reflow_us=13 shared_paint_us=14638
+PERF: scroll_encode_us=4336 slices=2 maximum_slice_us=4107 ready=1
+PERF: scroll_wire_picture width=1265 height=1060 load_us=22 raster_us=5948 compress_us=14511 tiles=15
+PERF: scroll_wire_picture width=943 height=948 load_us=29 raster_us=6348 compress_us=11163 tiles=12
+PERF: scroll_wire_us=111720 slices=24 maximum_slice_us=6505 bytes=143942
+PERF: frame_latency_us=155180 raster_total_us=3209 raster_slices=3
+COMPOSITOR: wire encoded bytes=143942 pictures=21
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=21 transforms=6 acknowledgement=0 wire=143942 cpl3=1
