@@ -1,1 +1,1 @@
-{"seq": 14, "steps": [{"reboot": 1}, {"key": ["ctrl", "comma"]}, {"sleep": 12}, {"click": [1160, 590]}, {"sleep": 5}, {"shot": "js-block"}, {"url": "https://github.com/SFGFDSD/TestTube"}, {"sleep": 45}, {"shot": "github-nojs"}, {"click": [1184, 590]}, {"key": ["ctrl", "comma"]}, {"sleep": 10}, {"click": [1093, 590]}, {"sleep": 3}]}
+{"seq": 15, "steps": ["quit"]}
