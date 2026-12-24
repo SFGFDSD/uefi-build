@@ -1,1 +1,1 @@
-{"seq": 4, "steps": [{"click": [1135, 199]}, {"sleep": 20}, {"shot": "tt-run20"}, {"sleep": 60}, {"shot": "tt-run80"}, {"sleep": 60}, {"shot": "tt-run140"}, {"audio": "tt-oneclick"}, {"wheel": 4}, {"sleep": 5}, {"shot": "tt-result"}, {"wheel": 3}, {"sleep": 4}, {"shot": "tt-result2"}]}
+{"seq": 5, "steps": [{"reboot": 1}, {"url": "https://sfgfdsd.github.io/TestTube/#watch?v=stereo&mode=mp4&q=720&stats=1&t=0"}, {"sleep": 30}, {"shot": "mp4-30"}, {"sleep": 15}, {"shot": "mp4-45"}, {"audio": "mp4"}]}
