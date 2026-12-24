@@ -1,0 +1,62 @@
+qemu_exit=None
+--- serial tail ---
+RUNTIME: abort frame=0x1002b911
+RUNTIME: abort frame=0x119ecf01
+RUNTIME: abort frame=0x11a1c438
+RUNTIME: abort frame=0x11a1b8fb
+RUNTIME: abort frame=0x1004380f
+RUNTIME: abort frame=0x11a1d101
+RUNTIME: abort frame=0x119d34c8
+RENDERER: runtime abort
+RENDERER: stopped status=8000000000000015 vector=6 error=0 rip=10000e6b cs=5b address=0
+NETWORK_SERVICE: detached renderer jobs=0 responses=0
+RENDERER: reclaimed broker allocations=283 tracked=283 bytes=61886464 after AP quiescence
+RENDERER: runtime service requests=29913
+RENDERER: service operation=1 requests=10372
+RENDERER: service operation=2 requests=10131
+RENDERER: service operation=3 requests=49
+RENDERER: service operation=4 requests=7
+RENDERER: service operation=6 requests=514
+RENDERER: service operation=7 requests=1
+RENDERER: service operation=9 requests=152
+RENDERER: service operation=11 requests=264
+RENDERER: service operation=12 requests=1
+RENDERER: service operation=13 requests=4
+RENDERER: service operation=14 requests=234
+RENDERER: service operation=65 requests=7003
+RENDERER: service operation=66 requests=41
+RENDERER: service operation=67 requests=1065
+RENDERER: service operation=68 requests=41
+RENDERER: service operation=129 requests=34
+RENDERER: recovery launched; reload or navigate to restore discarded documents
+RENDERER: private data and TLS verified; BSP cr3=7da55000 tls=7de7e000
+PERF: input_poll_gap_us=110287
+PASS: entropy into private virtual mapping
+PASS: 8 GiB virtual reservation, sparse commit and protection
+PASS: UEFI pages, read-only protection, clock and RNG
+PASS: bounded EFI frame-pointer backtrace and callback stop
+PASS: firmware threads, independent TLS, condition wake/broadcast, timed wait, join, FP state and TSD destructors
+PASS: generic atomic loads, interrupt restoration and Rust mmap64 ABI
+PASS: musl stdio, UTF-8, locale, TLS, mutex, RNG and math (72 checks)
+PASS: shared memory aliases, read-only pages, size seals and descriptor lifetime
+PASS: discardable memory lock, retention, purge and accounting
+BLINK: V8 flags --single-threaded --sparkplug --turbofan
+BLINK: initialize command line
+BLINK: initialize feature list
+BLINK: initialize thread pool
+BLINK: initialize ICU
+BLINK: initialize Mojo
+BLINK: initialize fonts
+SETTINGS: loaded theme=0 font=16 javascript=1 images=1 startup=0
+PROCESS BROKER: unsupported interface device.mojom.TimeZoneMonitor
+RENDERER: Blink/V8 event loop cr3=0 tls=7c296000 cpl=3
+PROCESS BROKER: unsupported interface ukm.mojom.UkmRecorderFactory
+BLINK: non-composited main frame created
+BROKER: unsupported interface blink.mojom.NonAssociatedLocalFrameHost
+RENDERER: recovery publication discarded slot=0
+BROKER: unsupported interface blink.mojom.AnchorElementInteractionHost
+COMPOSITOR: eligibility=0 reason=none
+PERF: scroll_wire_picture width=1280 height=720 load_us=10 raster_us=3481 compress_us=8289 tiles=9
+PERF: scroll_wire_us=15288 slices=4 maximum_slice_us=6438 bytes=17180
+COMPOSITOR: wire encoded bytes=17180 pictures=1
+RENDERER: recovery publication discarded slot=0
