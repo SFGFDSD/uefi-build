@@ -1,1 +1,1 @@
-{"seq": 1, "steps": [{"url": "https://sfgfdsd.github.io/JISHENGOS/"}, {"sleep": 15}, {"shot": "jos-15s"}, {"sleep": 30}, {"shot": "jos-45s"}]}
+{"seq": 2, "steps": [{"url": "https://example.com/"}, {"sleep": 12}, {"shot": "example"}, {"url": "https://zh.wikipedia.org/wiki/UEFI"}, {"sleep": 35}, {"shot": "wiki"}, {"wheel": 8}, {"sleep": 4}, {"shot": "wiki-scroll"}]}
