@@ -1,1 +1,1 @@
-{"seq": 5, "steps": [{"reboot": 1}, {"url": "https://sfgfdsd.github.io/TestTube/#watch?v=stereo&mode=mp4&q=720&stats=1&t=0"}, {"sleep": 30}, {"shot": "mp4-30"}, {"sleep": 15}, {"shot": "mp4-45"}, {"audio": "mp4"}]}
+{"seq": 6, "steps": [{"reboot": 1}, {"url": "https://sfgfdsd.github.io/TestTube/#watch?v=stereo&mode=vp9&q=720&stats=1&t=0"}, {"sleep": 30}, {"shot": "vp9-30"}, {"sleep": 8}, {"shot": "vp9-38"}, {"sleep": 15}, {"shot": "vp9-53"}, {"audio": "vp9"}]}
