@@ -1,0 +1,62 @@
+qemu_exit=None
+--- serial tail ---
+PERF: scroll_wire_us=234328 slices=53 maximum_slice_us=7903 bytes=578053
+PERF: frame_latency_us=303437 raster_total_us=5809 raster_slices=3
+COMPOSITOR: wire encoded bytes=578053 pictures=85
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=85 transforms=57 acknowledgement=0 wire=578053 cpl3=1
+PERF: scroll_encode_us=17921 slices=5 maximum_slice_us=4169 ready=1
+BLINK: focus tag=BUTTON
+PERF: scroll_wire_picture width=1265 height=2314 load_us=12 raster_us=8340 compress_us=33079 tiles=30
+RENDERER: stopped status=8000000000000015 vector=14 error=5 rip=189a5308 cs=5b address=0
+NETWORK_SERVICE: detached renderer jobs=0 responses=0
+RENDERER: reclaimed broker allocations=191 tracked=191 bytes=55885824 after AP quiescence
+RENDERER: runtime service requests=33055
+RENDERER: service operation=1 requests=15580
+RENDERER: service operation=2 requests=15405
+RENDERER: service operation=3 requests=18
+RENDERER: service operation=4 requests=2
+RENDERER: service operation=6 requests=102
+RENDERER: service operation=7 requests=1
+RENDERER: service operation=9 requests=147
+RENDERER: service operation=11 requests=333
+RENDERER: service operation=12 requests=1
+RENDERER: service operation=13 requests=4
+RENDERER: service operation=14 requests=242
+RENDERER: service operation=65 requests=1113
+RENDERER: service operation=66 requests=14
+RENDERER: service operation=67 requests=63
+RENDERER: service operation=68 requests=14
+RENDERER: service operation=129 requests=16
+RENDERER: recovery launched; reload or navigate to restore discarded documents
+RENDERER: private data and TLS verified; BSP cr3=7da55000 tls=7de7e000
+PASS: entropy into private virtual mapping
+PERF: input_poll_gap_us=94405
+PASS: 8 GiB virtual reservation, sparse commit and protection
+PASS: UEFI pages, read-only protection, clock and RNG
+PASS: bounded EFI frame-pointer backtrace and callback stop
+PASS: firmware threads, independent TLS, condition wake/broadcast, timed wait, join, FP state and TSD destructors
+PASS: generic atomic loads, interrupt restoration and Rust mmap64 ABI
+PASS: musl stdio, UTF-8, locale, TLS, mutex, RNG and math (72 checks)
+PASS: shared memory aliases, read-only pages, size seals and descriptor lifetime
+PASS: discardable memory lock, retention, purge and accounting
+BLINK: V8 flags --single-threaded --sparkplug --turbofan
+BLINK: initialize command line
+BLINK: initialize feature list
+BLINK: initialize thread pool
+BLINK: initialize ICU
+BLINK: initialize Mojo
+BLINK: initialize fonts
+SETTINGS: loaded theme=0 font=16 javascript=1 images=1 startup=0
+PROCESS BROKER: unsupported interface device.mojom.TimeZoneMonitor
+RENDERER: Blink/V8 event loop cr3=0 tls=7c295000 cpl=3
+PROCESS BROKER: unsupported interface ukm.mojom.UkmRecorderFactory
+BLINK: non-composited main frame created
+BROKER: unsupported interface blink.mojom.NonAssociatedLocalFrameHost
+RENDERER: recovery publication discarded slot=0
+BROKER: unsupported interface blink.mojom.AnchorElementInteractionHost
+COMPOSITOR: eligibility=0 reason=none
+PERF: scroll_wire_picture width=1280 height=720 load_us=10 raster_us=3547 compress_us=7167 tiles=9
+PERF: scroll_wire_us=15196 slices=4 maximum_slice_us=6476 bytes=17180
+COMPOSITOR: wire encoded bytes=17180 pictures=1
+RENDERER: recovery publication discarded slot=0
