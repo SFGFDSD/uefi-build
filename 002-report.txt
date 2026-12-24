@@ -1,0 +1,62 @@
+qemu_exit=None
+--- serial tail ---
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=1 transforms=3 acknowledgement=0 wire=31524 cpl3=1
+PERF: scroll_picture index=5 record_us=2 serialize_us=833169 image_us=0 font_us=833064 bytes=541
+PERF: renderer_task_gap_us=836507
+PERF: scroll_encode_us=837742 slices=2 maximum_slice_us=836389 ready=1
+BROKER: unsupported interface blink.mojom.AnchorElementMetricsHost
+PERF: scroll_wire_picture width=1265 height=797 load_us=16 raster_us=7209 compress_us=9722 tiles=12
+PERF: scroll_wire_us=48495 slices=10 maximum_slice_us=6407 bytes=77656
+PERF: frame_latency_us=915635 raster_total_us=3230 raster_slices=3
+COMPOSITOR: wire encoded bytes=77656 pictures=13
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=13 transforms=9 acknowledgement=0 wire=77656 cpl3=1
+UI: address navigation started
+SETTINGS: apply internal=0 font=16 javascript=1 images=1
+NETWORK_SERVICE: completed status=0 bytes=3713
+BLINK: navigation HTTP status=429 bytes=3713
+HISTORY: index=1 count=2 back=1 forward=0 url=https://zh.wikipedia.org/wiki/UEFI
+PROCESS BROKER: unsupported interface ukm.mojom.UkmRecorderFactory
+BROKER: unsupported interface blink.mojom.AnchorElementInteractionHost
+BROKER: unsupported interface blink.mojom.ContentSecurityNotifier
+BROKER: unsupported interface blink.mojom.CodeCacheHost
+PERF: scroll_wire_picture width=1280 height=720 load_us=13 raster_us=1689 compress_us=10955 tiles=9
+PERF: scroll_wire_us=17436 slices=5 maximum_slice_us=4667 bytes=17180
+COMPOSITOR: wire encoded bytes=17180 pictures=1
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=1 transforms=3 acknowledgement=0 wire=17180 cpl3=1
+PERF: scroll_picture index=0 record_us=11 serialize_us=25517 image_us=0 font_us=18370 bytes=2013
+PERF: scroll_encode_us=28372 slices=2 maximum_slice_us=28165 ready=1
+PERF: scroll_wire_picture width=1280 height=720 load_us=12 raster_us=4309 compress_us=9637 tiles=9
+PERF: scroll_wire_us=28997 slices=5 maximum_slice_us=8028 bytes=68273
+PERF: frame_latency_us=73441 raster_total_us=753 raster_slices=3
+COMPOSITOR: wire encoded bytes=68273 pictures=3
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=3 transforms=5 acknowledgement=0 wire=68273 cpl3=1
+PERF: input_poll_gap_us=52739
+BROKER: unsupported interface blink.mojom.AnchorElementMetricsHost
+NETWORK_SERVICE: completed status=0 bytes=742
+BLINK: resource 200 type=image/svg+xml bytes=742
+NETWORK_SERVICE: completed status=0 bytes=3486
+PROCESS BROKER: unsupported interface ukm.mojom.UkmRecorderFactory
+BLINK: resource 200 type=image/png bytes=3486
+PERF: scroll_wire_picture width=1280 height=720 load_us=13 raster_us=4688 compress_us=8402 tiles=9
+PERF: scroll_wire_us=26985 slices=6 maximum_slice_us=7466 bytes=73281
+COMPOSITOR: wire encoded bytes=73281 pictures=3
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=3 transforms=5 acknowledgement=0 wire=73281 cpl3=1
+NETWORK_SERVICE: completed status=0 bytes=70608
+BLINK: resource 200 type=image/png bytes=70608
+BLINK: main document load finished
+BLINK: main frame stopped loading
+PERF: scroll_wire_picture width=1280 height=720 load_us=14 raster_us=4355 compress_us=11956 tiles=9
+PERF: scroll_wire_us=29663 slices=7 maximum_slice_us=6292 bytes=94654
+COMPOSITOR: wire encoded bytes=94654 pictures=3
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=3 transforms=5 acknowledgement=0 wire=94654 cpl3=1
+PERF: scroll_wire_picture width=1280 height=720 load_us=14 raster_us=4429 compress_us=10716 tiles=9
+PERF: scroll_wire_us=30215 slices=6 maximum_slice_us=7584 bytes=94654
+COMPOSITOR: wire encoded bytes=94654 pictures=3
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=3 transforms=5 acknowledgement=0 wire=94654 cpl3=1
