@@ -1,0 +1,63 @@
+audio before: new_seconds=0.0 audible_seconds=0.0 peak=0
+qemu_exit=None
+--- serial tail ---
+PERF: scroll_wire_picture width=1280 height=720 load_us=15 raster_us=4671 compress_us=14729 tiles=9
+PERF: scroll_wire_us=32175 slices=7 maximum_slice_us=7734 bytes=42627
+COMPOSITOR: wire encoded bytes=42627 pictures=5
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=5 transforms=8 acknowledgement=0 wire=42627 cpl3=1
+NETWORK_SERVICE: completed status=0 bytes=152
+BLINK: resource 200 type=application/javascript; charset=utf-8 bytes=152
+PERF: renderer_task_gap_us=84759
+COMPOSITOR: eligibility=22 reason=scroll-snap
+PERF: frame_latency_us=102708 raster_total_us=16497 raster_slices=3
+NETWORK_SERVICE: completed status=0 bytes=95690
+BLINK: resource 200 type=image/jpeg bytes=95690
+NETWORK_SERVICE: completed status=0 bytes=108546
+BLINK: resource 200 type=image/jpeg bytes=108546
+NETWORK_SERVICE: completed status=0 bytes=139775
+BLINK: resource 200 type=image/jpeg bytes=139775
+NETWORK_SERVICE: completed status=0 bytes=145488
+BLINK: resource 200 type=image/jpeg bytes=145488
+NETWORK_SERVICE: completed status=0 bytes=97881
+BLINK: resource 200 type=image/jpeg bytes=97881
+NETWORK_SERVICE: completed status=0 bytes=164976
+BLINK: resource 200 type=image/jpeg bytes=164976
+NETWORK_SERVICE: completed status=0 bytes=1701693
+BLINK: resource 200 type=video/mp4 bytes=1701693
+MEDIA: UEFI_MEDIA_FORMAT: expected clear VP8/VP9 video-only WebM
+[1224/070149.000000:ERROR:third_party/blink/renderer/core/html/media/html_media_element.cc:5483] SetError: {code=4, message="UEFI_MEDIA_FORMAT: expected clear VP8/VP9 video-only WebM"}
+BLINK: main document load finished
+BLINK: main frame stopped loading
+PERF: input_poll_gap_us=111082
+UI: address navigation started
+SETTINGS: apply internal=0 font=16 javascript=1 images=1
+NETWORK_SERVICE: completed status=0 bytes=2438
+BLINK: navigation HTTP status=200 bytes=2438
+HISTORY: index=3 count=4 back=1 forward=0 url=https://sfgfdsd.github.io/TestTube/#diagnose
+PROCESS BROKER: unsupported interface ukm.mojom.UkmRecorderFactory
+BROKER: unsupported interface blink.mojom.AnchorElementInteractionHost
+COMPOSITOR: eligibility=0 reason=none
+BROKER: unsupported interface blink.mojom.ContentSecurityNotifier
+BROKER: unsupported interface blink.mojom.CodeCacheHost
+PERF: scroll_wire_picture width=1280 height=720 load_us=18 raster_us=3789 compress_us=8424 tiles=9
+BLINK: main document load finished
+BLINK: main frame stopped loading
+PERF: scroll_wire_us=16829 slices=5 maximum_slice_us=4421 bytes=17180
+PERF: frame_latency_us=116915 raster_total_us=644 raster_slices=3
+COMPOSITOR: wire encoded bytes=17180 pictures=1
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=1 transforms=3 acknowledgement=0 wire=17180 cpl3=1
+PERF: scroll_picture index=6 record_us=3 serialize_us=800001 image_us=0 font_us=799889 bytes=533
+PERF: renderer_task_gap_us=803476
+BROKER: unsupported interface blink.mojom.AnchorElementMetricsHost
+PERF: scroll_encode_us=825614 slices=6 maximum_slice_us=803316 ready=1
+PERF: scroll_wire_picture width=1265 height=2314 load_us=8 raster_us=7254 compress_us=28268 tiles=30
+PERF: scroll_wire_picture width=1051 height=782 load_us=7 raster_us=1628 compress_us=11455 tiles=15
+PERF: scroll_wire_picture width=1051 height=2156 load_us=13 raster_us=7997 compress_us=20964 tiles=27
+PERF: scroll_wire_picture width=1015 height=405 load_us=84 raster_us=4770 compress_us=7015 tiles=6
+PERF: scroll_wire_us=270915 slices=61 maximum_slice_us=6615 bytes=578053
+PERF: frame_latency_us=1145234 raster_total_us=6973 raster_slices=3
+COMPOSITOR: wire encoded bytes=578053 pictures=85
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=1
+COMPOSITOR: scene pictures=85 transforms=57 acknowledgement=0 wire=578053 cpl3=1
