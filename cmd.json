@@ -1,1 +1,1 @@
-{"seq": 2, "steps": [{"url": "https://example.com/"}, {"sleep": 12}, {"shot": "example"}, {"url": "https://zh.wikipedia.org/wiki/UEFI"}, {"sleep": 35}, {"shot": "wiki"}, {"wheel": 8}, {"sleep": 4}, {"shot": "wiki-scroll"}]}
+{"seq": 3, "steps": [{"audio": "before"}, {"url": "https://sfgfdsd.github.io/TestTube/"}, {"sleep": 25}, {"shot": "tt-home"}, {"url": "https://sfgfdsd.github.io/TestTube/#diagnose"}, {"sleep": 15}, {"shot": "tt-diag"}]}
