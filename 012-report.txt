@@ -1,0 +1,62 @@
+qemu_exit=None
+--- serial tail ---
+PERF: scroll_wire_picture width=1280 height=720 load_us=15 raster_us=2906 compress_us=11439 tiles=9
+PERF: scroll_wire_picture width=1280 height=608 load_us=5 raster_us=1523 compress_us=10578 tiles=9
+PERF: scroll_wire_us=50988 slices=11 maximum_slice_us=5852 bytes=64364
+PERF: frame_latency_us=64115 raster_total_us=2900 raster_slices=3
+COMPOSITOR: wire encoded bytes=64364 pictures=11
+COMPOSITOR: input wheel_listeners=1 blocking_regions=17 global_block=0 bars=0
+COMPOSITOR: scene pictures=11 transforms=10 acknowledgement=0 wire=64364 cpl3=1
+SETTINGS: apply internal=0 font=16 javascript=1 images=1
+PERF: scroll_wire_picture width=1280 height=720 load_us=17 raster_us=3977 compress_us=11716 tiles=9
+PERF: scroll_wire_picture width=1280 height=608 load_us=6 raster_us=3642 compress_us=9513 tiles=9
+PERF: scroll_wire_picture width=1280 height=152 load_us=48 raster_us=7152 compress_us=2884 tiles=3
+PERF: scroll_wire_us=59315 slices=12 maximum_slice_us=9837 bytes=64364
+PERF: frame_latency_us=77070 raster_total_us=2924 raster_slices=3
+COMPOSITOR: wire encoded bytes=64364 pictures=11
+COMPOSITOR: input wheel_listeners=1 blocking_regions=17 global_block=0 bars=0
+COMPOSITOR: scene pictures=11 transforms=10 acknowledgement=0 wire=64364 cpl3=1
+NETWORK_SERVICE: completed status=0 bytes=0
+BLINK: navigation HTTP status=302 bytes=0
+NETWORK_SERVICE: completed status=0 bytes=3298
+BLINK: resource 200 type=text/html bytes=3298
+PERF: scroll_wire_picture width=1280 height=720 load_us=14 raster_us=3836 compress_us=9059 tiles=9
+PERF: scroll_wire_picture width=1280 height=608 load_us=6 raster_us=2523 compress_us=10105 tiles=9
+PERF: scroll_wire_us=48756 slices=11 maximum_slice_us=6058 bytes=64365
+PERF: frame_latency_us=63567 raster_total_us=2905 raster_slices=3
+COMPOSITOR: wire encoded bytes=64365 pictures=11
+COMPOSITOR: input wheel_listeners=1 blocking_regions=17 global_block=0 bars=0
+COMPOSITOR: scene pictures=11 transforms=10 acknowledgement=0 wire=64365 cpl3=1
+NETWORK_SERVICE: completed status=0 bytes=3298
+BLINK: navigation HTTP status=200 bytes=3298
+HISTORY: index=2 count=3 back=1 forward=0 url=https://bioc-static.cdn.bcebos.com/pages/ds_svcp.html?logid=10328954426422281626&ak=c27bbc89afca0463650ac9bde68ebe06&backurl=https%3A%2F%2Fwww.baidu.com%2Fs%3Fie%3Dutf-8%26f%3D8%26rsv_bp%3D1%26rsv_idx%3D1%26tn%3Dbaidu%26wd%3Duefi%2520liulanqi%26fenlei%3D256%26rsv_pq%3D0xd123068d0017ac5c%26rsv_t%3D3e9b7LeUAMvlJujuaMvr7BCVSMfMLeXZWxGMeD63VOEgxJs2g7YnFTM6RsQT%26rqlang%3Den%26rsv_enter%3D1%26rsv_dl%3Dtb_enter%26rsv_sug3%3D13%26rsv_btype%3Di%26inputT%3D1000%26rsv_sug4%3D1000%26rsv_jmp%3Dslow&ts=1798097031&sign=3a1aa96ea14d176f14ba9e8559970077&biocOrigin=https%3A%2F%2Fseccaptcha-gs.baidu.com,https%3A%2F%2Fseccaptcha-1.baidu.com
+PROCESS BROKER: unsupported interface ukm.mojom.UkmRecorderFactory
+BROKER: unsupported interface blink.mojom.AnchorElementInteractionHost
+BROKER: unsupported interface blink.mojom.CodeCacheHost
+BROKER: unsupported interface blink.mojom.ContentSecurityNotifier
+PERF: scroll_wire_picture width=1280 height=720 load_us=10 raster_us=7860 compress_us=8259 tiles=9
+PERF: scroll_wire_us=21714 slices=5 maximum_slice_us=8228 bytes=17180
+PERF: frame_latency_us=67737 raster_total_us=611 raster_slices=3
+COMPOSITOR: wire encoded bytes=17180 pictures=1
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=1 transforms=3 acknowledgement=0 wire=17180 cpl3=1
+PERF: scroll_wire_picture width=1280 height=720 load_us=7 raster_us=2674 compress_us=15730 tiles=9
+PERF: scroll_wire_us=23119 slices=5 maximum_slice_us=7957 bytes=17180
+COMPOSITOR: wire encoded bytes=17180 pictures=1
+COMPOSITOR: input wheel_listeners=0 blocking_regions=0 global_block=0 bars=0
+COMPOSITOR: scene pictures=1 transforms=3 acknowledgement=0 wire=17180 cpl3=1
+NETWORK_SERVICE: completed status=0 bytes=78675
+BLINK: resource 200 type=text/javascript bytes=78675
+STORAGE: loaded generation=0 entries=0
+PERF: renderer_task_gap_us=92557
+NETWORK_SERVICE: completed status=0 bytes=152831
+NETWORK_SERVICE: completed status=0 bytes=878
+UI: address navigation started
+TABS: selected id=2 count=2 url=
+TABS: created id=2 count=2
+UI: address navigation started
+MONITOR: opened tabs=2
+MONITOR: workers=0 tracked_heap=12814554
+MONITOR: closed tabs=2
+MONITOR: workers=0 tracked_heap=12817218
+UI: toolbar settings started
