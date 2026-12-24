@@ -1,0 +1,64 @@
+audio bili-embed: new_seconds=0.0 audible_seconds=0.0 peak=0
+audio yt: new_seconds=0.0 audible_seconds=0.0 peak=0
+qemu_exit=None
+--- serial tail ---
+BLINK: resource 200 type=application/json; charset=UTF-8 bytes=100
+NETWORK_SERVICE: completed status=0 bytes=313
+PERF: scroll_capture_us=429 scroll_reflow_us=0 shared_paint_us=25387
+BLINK: resource 200 type=image/svg+xml bytes=313
+NETWORK_SERVICE: completed status=0 bytes=329
+BLINK: resource 200 type=text/javascript; charset=UTF-8 bytes=329
+NETWORK_SERVICE: completed status=0 bytes=233
+NETWORK_SERVICE: completed status=0 bytes=445
+NETWORK_SERVICE: completed status=0 bytes=302
+NETWORK_SERVICE: completed status=0 bytes=348
+PERF: renderer_task_gap_us=194275
+BLINK: resource 200 type=image/svg+xml bytes=445
+BLINK: resource 200 type=image/svg+xml bytes=233
+BLINK: resource 200 type=image/svg+xml bytes=348
+NETWORK_SERVICE: completed status=0 bytes=305
+BLINK: resource 200 type=image/svg+xml bytes=302
+BLINK: resource 200 type=image/svg+xml bytes=305
+NETWORK_SERVICE: completed status=0 bytes=447
+BLINK: resource 200 type=image/svg+xml bytes=447
+NETWORK_SERVICE: completed status=0 bytes=218
+BLINK: resource 200 type=image/svg+xml bytes=218
+NETWORK_SERVICE: completed status=0 bytes=422
+BLINK: resource 200 type=image/svg+xml bytes=422
+NETWORK_SERVICE: completed status=0 bytes=233
+BLINK: resource 200 type=image/svg+xml bytes=233
+PERF: frame_latency_us=550371 raster_total_us=46751 raster_slices=9
+NETWORK_SERVICE: completed status=0 bytes=225
+BLINK: resource 200 type=image/svg+xml bytes=225
+NETWORK_SERVICE: completed status=0 bytes=414
+BLINK: resource 200 type=image/svg+xml bytes=414
+PERF: scroll_capture_us=278 scroll_reflow_us=0 shared_paint_us=28222
+PERF: frame_latency_us=166084 raster_total_us=37865 raster_slices=5
+PERF: scroll_capture_us=273 scroll_reflow_us=0 shared_paint_us=29954
+PERF: frame_latency_us=129958 raster_total_us=39548 raster_slices=6
+PERF: renderer_task_gap_us=95792
+PERF: scroll_capture_us=1287 scroll_reflow_us=0 shared_paint_us=26160
+PERF: frame_latency_us=221009 raster_total_us=39131 raster_slices=6
+BLINK: console level=2 line=0 The resource https://rr3---sn-ojvgq5-51.googlevideo.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+BLINK: console level=2 line=0 The resource https://rr3---sn-ojvgq5-51.c.youtube.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+BLINK: console level=2 line=0 The resource https://i.ytimg.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+PERF: frame_latency_us=88532 raster_total_us=34373 raster_slices=6
+PERF: renderer_task_gap_us=145065
+PERF: scroll_capture_us=1271 scroll_reflow_us=0 shared_paint_us=25625
+PERF: frame_latency_us=223945 raster_total_us=34815 raster_slices=6
+PERF: renderer_task_gap_us=73793
+PERF: renderer_task_gap_us=57557
+NETWORK_SERVICE: completed status=0 bytes=445
+PERF: renderer_task_gap_us=285189
+BLINK: resource 200 type=image/svg+xml bytes=445
+PERF: renderer_task_gap_us=60083
+NETWORK_SERVICE: completed status=0 bytes=28
+BLINK: resource 200 type=application/json; charset=UTF-8 bytes=28
+PERF: scroll_capture_us=290 scroll_reflow_us=1 shared_paint_us=27941
+PERF: frame_latency_us=223570 raster_total_us=38090 raster_slices=6
+PERF: scroll_capture_us=1255 scroll_reflow_us=0 shared_paint_us=25395
+PERF: frame_latency_us=117631 raster_total_us=35112 raster_slices=6
+BLINK: console level=2 line=0 The resource https://rr3---sn-ojvgq5-51.googlevideo.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+BLINK: console level=2 line=0 The resource https://rr3---sn-ojvgq5-51.c.youtube.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+BLINK: console level=2 line=0 The resource https://i.ytimg.com/generate_204 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+PERF: input_poll_gap_us=56200
