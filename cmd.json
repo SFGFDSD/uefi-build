@@ -1,1 +1,1 @@
-{"seq": 3, "steps": [{"audio": "before"}, {"url": "https://sfgfdsd.github.io/TestTube/"}, {"sleep": 25}, {"shot": "tt-home"}, {"url": "https://sfgfdsd.github.io/TestTube/#diagnose"}, {"sleep": 15}, {"shot": "tt-diag"}]}
+{"seq": 4, "steps": [{"click": [1135, 199]}, {"sleep": 20}, {"shot": "tt-run20"}, {"sleep": 60}, {"shot": "tt-run80"}, {"sleep": 60}, {"shot": "tt-run140"}, {"audio": "tt-oneclick"}, {"wheel": 4}, {"sleep": 5}, {"shot": "tt-result"}, {"wheel": 3}, {"sleep": 4}, {"shot": "tt-result2"}]}
