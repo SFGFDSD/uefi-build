@@ -93,7 +93,7 @@ EOF
   # The scripts call unversioned names, and GN uses clang_base_path=/usr.
   local tool
   for tool in clang clang++ ld.lld lld-link llvm-ar llvm-ranlib llvm-nm \
-              llvm-objdump llvm-objcopy llvm-readobj llvm-strip; do
+              llvm-objdump llvm-objcopy llvm-readobj llvm-readelf llvm-strip; do
     ln -sfn "/usr/lib/llvm-23/bin/$tool" "/usr/bin/$tool"
   done
   clang --version | head -1
@@ -434,7 +434,7 @@ for ref in {os.path.normpath(r) for r in refs}:
     elif ref in dirs_tracked and ref not in ('.', 'third_party', 'third_party/blink') and not (root / ref).exists():
         dirs.add(ref)
 # Headers included by root-relative path, invisible to the two scans above.
-for dep in ('third_party/googletest/src', 'third_party/lss'):
+for dep in ('third_party/googletest/src', 'third_party/lss', 'media/cdm/api'):
     if not (root / dep / '.git').exists():
         deps.add(dep)
 # Also look for such includes next to the sources that will be compiled.
@@ -496,6 +496,9 @@ PY
 
 stage_build() {
   cd "$PROJECT"
+  # Upstream bug: without --force, "patch --batch --reverse" succeeds on an
+  # unpatched tree, so the Dawn, SwiftShader and ANGLE patches were never applied.
+  sed -i "s/\['patch', '--batch', '--silent', '--dry-run', '--reverse',$/['patch', '--batch', '--force', '--silent', '--dry-run', '--reverse',/" prepare-blink.py
   restore_sources
   sed -i "s/^command = \['ninja', '-C', str(build), '-j'/command = ['ninja', '-C', str(build), '-k30', '-j'/" build-blink-libraries.py
   say "build-blink.sh with JOBS=$JOBS (hours; log: $LOGS/build-blink.log)"
